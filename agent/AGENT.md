@@ -1,3 +1,12 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là bản đặc tả khởi tạo ban đầu từ Update 1 (mô tả kiến trúc cũ FastAPI/React, edge-tts, Anthropic mặc định, chỉ hỗ trợ tiếng Anh) và **đã hoàn toàn lỗi thời**.
+>
+> **Khi bàn giao hoặc bắt đầu phiên làm việc mới, hãy đọc các nguồn chuẩn hiện hành sau:**
+> - [GEMINI.md](../GEMINI.md) & [AGENTS.md](../AGENTS.md) — Quy tắc làm việc & an toàn bắt buộc.
+> - [gent/PROJECT_STATE.md](PROJECT_STATE.md) — Trạng thái dự án & Decision Log mới nhất (Single Source of Truth).
+> - [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) — Kiến trúc runtime, pipeline s1..s7 (+ Pass 0, s8), LLM resilience & test tiers hiện hành.
+
 # AGENT.md — English → Vietnamese Video Dubbing Tool
 
 You are a coding agent building a tool that takes an English-speaking video and produces the same video dubbed in Vietnamese. The user is a front-end engineer (React/TypeScript) making YouTube content. Videos are 1–20 minutes long, one video processed at a time.

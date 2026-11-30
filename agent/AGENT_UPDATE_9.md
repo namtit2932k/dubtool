@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả lịch sử của Update 9. **Lưu ý quan trọng:** Yêu cầu gắn chữ ký/tên tác giả sickyturtlez trong About box tại mục 4 bên dưới **đã bị chủ dự án hủy bỏ vĩnh viễn** (xem [GEMINI.md](../GEMINI.md) & [gent/PROJECT_STATE.md](PROJECT_STATE.md)); tuyệt đối không thêm lại author watermark/chữ ký số.
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_9.md — Lock the UI while running, a cleaner import view, a real "progress details" panel, a working "open folder" button, a proper About box and version, README images that work, a lighter package, and the gaps left by Update 8
 
 Ninth update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_8.md` still apply: ground rules, data contracts, resumability, secret safety, the review zip rule, the reporting format, the **Definition of done** in `AGENT_UPDATE_7.md` section 1 rule 5 (real-widget tests, real-SDK contract tests, rebuilt exe, fresh screenshots, rewritten `REVIEW_NOTES.md`, one aggregate test run, cleanup report, and the GitHub line from `AGENT_UPDATE_6.md` section 8). This file overrides them only where it says so.

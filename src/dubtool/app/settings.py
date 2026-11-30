@@ -36,7 +36,14 @@ DEFAULTS: dict = {
     "jobs_max_days": 14,         # prune old job folders after N days (AGU6 6.7)
     "jobs_max_total_mb": 3000,   # AGU10 5.3: trim the jobs folder below this
     "translate_priority": "balanced",  # balanced | faithful | timing (AGU8 6.3)
+    "auto_brief": True,                # Pass 0: 1-call context & glossary analysis before S3
     "asr_punctuation_prompt": False,   # AGU9 10.4: optional punctuation initial_prompt
+    "sub_size_pct": 100,               # 50..200 (%)
+    "sub_vertical_pos_pct": 5,         # 0..40 (% from bottom edge)
+    "sub_text_color": "#FFFFFF",       # #RRGGBB
+    "sub_bg_color": "#000000",         # #RRGGBB
+    "sub_bg_opacity": 78,              # 0 (transparent) .. 100 (solid)
+    "sub_outline_color": "#000000",    # #RRGGBB
     "settings_schema": 2,
 }
 
@@ -146,8 +153,23 @@ def validate(settings: dict) -> list[str]:
         problems.append("video_encode_preset must be veryfast|faster|medium")
     if str(settings.get("translate_priority", "balanced")).lower() not in ("balanced", "faithful", "timing"):
         problems.append("translate_priority must be balanced|faithful|timing")
+    if not isinstance(settings.get("auto_brief", True), bool):
+        problems.append("auto_brief must be true or false")
     if not isinstance(settings.get("asr_punctuation_prompt"), bool):
         problems.append("asr_punctuation_prompt must be true or false")
+    sub_size = settings.get("sub_size_pct", 100)
+    if not isinstance(sub_size, (int, float)) or not (50 <= float(sub_size) <= 200):
+        problems.append("sub_size_pct must be between 50 and 200")
+    sub_vpos = settings.get("sub_vertical_pos_pct", 5)
+    if not isinstance(sub_vpos, (int, float)) or not (0 <= float(sub_vpos) <= 40):
+        problems.append("sub_vertical_pos_pct must be between 0 and 40")
+    sub_bg_op = settings.get("sub_bg_opacity", 78)
+    if not isinstance(sub_bg_op, (int, float)) or not (0 <= float(sub_bg_op) <= 100):
+        problems.append("sub_bg_opacity must be between 0 and 100")
+    for color_key in ("sub_text_color", "sub_bg_color", "sub_outline_color"):
+        cval = str(settings.get(color_key, "") or "").strip()
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", cval):
+            problems.append(f"{color_key} must be a #RRGGBB hex color")
     days = settings.get("jobs_max_days", 14)
     if not isinstance(days, int) or not (1 <= days <= 365):
         problems.append("jobs_max_days must be an integer between 1 and 365")

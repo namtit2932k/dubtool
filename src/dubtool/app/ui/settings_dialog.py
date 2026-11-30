@@ -63,7 +63,13 @@ PROVIDERS_UI = (
 _READONLY_TYPES = (QComboBox, QCheckBox, QLineEdit, QSpinBox, QPlainTextEdit, QListWidget)
 # Buttons that stay enabled while read-only: the key-network checks do not
 # affect a running pipeline; Close aborts the dialog without applying.
-_READ_ONLY_OK_BUTTONS = ("test_all_btn", "test_one_btn", "close_btn")
+_READ_ONLY_OK_BUTTONS = (
+    "test_all_btn",
+    "test_one_btn",
+    "close_btn",
+    "sub_preview_aspect_btn",
+    "sub_preview_scene_btn",
+)
 
 
 class _WrapLabel(QLabel):
@@ -275,7 +281,8 @@ class _AddKeysDialog(QDialog):
 
 class SettingsDialog(QDialog):
     def __init__(self, parent=None, on_key_saved=None, read_only=False,
-                 busy_provider=None, initial_provider: str | None = None):
+                 busy_provider=None, initial_provider: str | None = None,
+                 initial_tab: str | None = None):
         super().__init__(parent)
         self.setWindowTitle(i18n.tr("app.settings"))
         self.setSizeGripEnabled(True)
@@ -301,7 +308,13 @@ class SettingsDialog(QDialog):
         layout.addWidget(self.tabs)
         self.tabs.addTab(self._build_keys_tab(), i18n.tr("settings.tab_keys"))
         self.tabs.addTab(self._build_general_tab(), i18n.tr("settings.tab_general"))
+        self.tabs.addTab(self._build_subtitles_tab(), i18n.tr("settings.tab_subtitles"))
         self.tabs.addTab(self._build_advanced_tab(), i18n.tr("settings.tab_advanced"))
+        if initial_tab:
+            tab_map = {"keys": 0, "general": 1, "subtitles": 2, "advanced": 3}
+            tab_idx = tab_map.get(str(initial_tab).lower())
+            if tab_idx is not None:
+                self.tabs.setCurrentIndex(tab_idx)
 
         btn_row = QHBoxLayout()
         btn_row.addStretch(1)
@@ -951,6 +964,13 @@ class SettingsDialog(QDialog):
         self.cpu_combo.addItem(i18n.tr("settings.cpu_balanced"), "balanced")
         self.cpu_combo.addItem(i18n.tr("settings.cpu_maximum"), "maximum")
         _add_row(i18n.tr("settings.cpu_usage"), self.cpu_combo)
+        # Pass 0 auto-brief checkbox (enabled by default: 1 lightweight AI call
+        # before Stage 3 to infer genre, characters, pronouns, and glossary).
+        self.auto_brief_check = QCheckBox(i18n.tr("settings.auto_brief"))
+        self.auto_brief_check.setObjectName("auto_brief_check")
+        self.auto_brief_check.setToolTip(i18n.tr("settings.auto_brief_tooltip"))
+        grid.addWidget(self.auto_brief_check, row_idx, 0, 1, 2)
+        row_idx += 1
         # AGU9 10.4: the punctuation-hint checkbox — present, not decided.
         # Default stays off; the tooltip states the measured trade-off.
         self.asr_prompt_check = QCheckBox(i18n.tr("settings.asr_prompt"))
@@ -958,6 +978,13 @@ class SettingsDialog(QDialog):
         grid.addWidget(self.asr_prompt_check, row_idx, 0, 1, 2)
         grid.setRowStretch(row_idx + 1, 1)
         return self._wrap_tab_scroll(page)
+
+    # -------------------------------------------------------- subtitles tab
+    def _build_subtitles_tab(self) -> QWidget:
+        from dubtool.app.ui.subtitle_style import SubtitleStyleWidget
+
+        self.subtitle_style_widget = SubtitleStyleWidget(self)
+        return self._wrap_tab_scroll(self.subtitle_style_widget)
 
     def _refresh_provider_models(self) -> None:
         """Ask every provider that has a key for its model list (off the UI
@@ -1288,7 +1315,9 @@ class SettingsDialog(QDialog):
         self.device_combo.setCurrentIndex(max(0, self.device_combo.findData(s["whisper_device"])))
         self.priority_combo.setCurrentIndex(max(0, self.priority_combo.findData(s.get("translate_priority", "balanced"))))
         self.cpu_combo.setCurrentIndex(max(0, self.cpu_combo.findData(s.get("cpu_usage", "balanced"))))
+        self.auto_brief_check.setChecked(bool(s.get("auto_brief", True)))
         self.asr_prompt_check.setChecked(bool(s.get("asr_punctuation_prompt", False)))
+        self.subtitle_style_widget.load_from_settings(s)
         self.overload_combo.setCurrentIndex(
             max(0, self.overload_combo.findData(s.get("overload_policy", "fallback_fast")))
         )
@@ -1320,7 +1349,9 @@ class SettingsDialog(QDialog):
         s["whisper_device"] = self.device_combo.currentData() or s["whisper_device"]
         s["translate_priority"] = self.priority_combo.currentData() or "balanced"
         s["cpu_usage"] = self.cpu_combo.currentData() or "balanced"
+        s["auto_brief"] = bool(self.auto_brief_check.isChecked())
         s["asr_punctuation_prompt"] = bool(self.asr_prompt_check.isChecked())
+        self.subtitle_style_widget.write_to_settings(s)
         s["overload_policy"] = self.overload_combo.currentData() or "fallback_fast"
         s["fallback_model"] = str(self.fallback_combo.currentData() or "")
         s.pop("tts_backup_voice", None)

@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_12.md — Stop making overload worse (retry policy), dub whole sentences instead of fragments, one voice per video, control the voice request rate, trustworthy README screenshots, and public-repository hygiene
 
 Twelfth update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_11.md` still apply: ground rules, data contracts, resumability, secret safety, the review zip rule, the reporting format, the version rule `1.0.<update number>` (this update is **1.0.12**; set `packaging/update_number.txt` accordingly), and the **Definition of done** in `AGENT_UPDATE_7.md` section 1 rule 5 (real-widget tests, real-SDK contract tests, rebuilt exe, fresh screenshots, rewritten `REVIEW_NOTES.md`, one aggregate test run without `--ignore`, cleanup report, and the GitHub line written in the report itself). This file overrides them only where it says so.

@@ -425,8 +425,8 @@ def load_job(job_id: str, jobs_root: Path | None = None) -> Job:
 _LIGHT_KEEP_FILES = {
     "state.json", "transcript.json", "translated.json", "units.json",
     "dub_units.json", "schedule.json", "words.json", "quality_report.json",
-    "tts_failures.json", "durations.json", "brief.txt", "profile.csv",
-    "pipeline.log", "pipeline.err.log",
+    "tts_failures.json", "durations.json", "brief.txt", "auto_brief.json",
+    "profile.csv", "pipeline.log", "pipeline.err.log",
 }
 _LIGHT_KEEP_SUFFIXES = (".srt",)
 _LIGHT_KEEP_CONTAINS = ("_translation.",)

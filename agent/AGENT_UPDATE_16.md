@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_16.md — Detect the source language automatically and dub into Vietnamese from any language; fix the screenshot harness; analyze voice failures properly; record the decisions the user delegated; license and release audit
 
 Sixteenth update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_15.md` still apply: ground rules, data contracts, resumability, secret safety, the review zip rule, the **mechanical release process** of `AGENT_UPDATE_15.md` (`scripts/release.py`, the `pre-push` hook, `scripts/definition_of_done.py`, `RELEASE_EVIDENCE.txt`), and the **Definition of done** of `AGENT_UPDATE_7.md` §1 rule 5. The version is **1.0.16** (`packaging/update_number.txt` = 16), released with `scripts/release.py 16` and no other way.

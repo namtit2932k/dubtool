@@ -144,9 +144,10 @@ def test_settings_tabs_exist(dialog):
     expected = [
         i18n.tr("settings.tab_keys"),
         i18n.tr("settings.tab_general"),
+        i18n.tr("settings.tab_subtitles"),
         i18n.tr("settings.tab_advanced"),
     ]
-    assert len(names) == 3
+    assert len(names) == 4
     assert names == expected
 
 
@@ -448,7 +449,7 @@ def test_status_line_counts_without_keys(dialog):
 def test_settings_dialog_has_no_models_tab(dialog):
     """AGENT_UPDATE_13.md 2.2: Settings dialog has no Models tab, but fallback model in General."""
     tab_titles = [dialog.tabs.tabText(i) for i in range(dialog.tabs.count())]
-    assert len(tab_titles) == 3
+    assert len(tab_titles) == 4
     assert not any("mô hình" in t.lower() or "models" in t.lower() for t in tab_titles)
     assert hasattr(dialog, "fallback_combo")
     assert hasattr(dialog, "refresh_models_btn")

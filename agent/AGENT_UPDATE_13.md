@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_13.md — One "Tạo" button with a model dropdown (no Fast/Accurate modes), OpenAI (ChatGPT) and Anthropic (Claude) support with per-provider API keys, and the real-run evidence that Update 12 left out
 
 Thirteenth update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_12.md` still apply: ground rules, data contracts, resumability, secret safety, the review zip rule, the reporting format, the version rule `1.0.<update number>` (this update is **1.0.13**; set `packaging/update_number.txt` accordingly), and the **Definition of done** in `AGENT_UPDATE_7.md` section 1 rule 5 (real-widget tests, real-SDK contract tests, rebuilt exe, fresh screenshots, rewritten `REVIEW_NOTES.md`, one aggregate test run without `--ignore`, cleanup report, and the GitHub line written in the report itself with the three `git` command outputs). This file overrides them only where it says so.

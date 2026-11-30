@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_2.md — Keep original audio under the dub, and burn Vietnamese subtitles into the video
 
 This is a second update. `AGENT.md` and `AGENT_UPDATE.md` still apply (ground rules, data contracts, resumability, secret safety, review zip rule in `AGENT_UPDATE.md` 7.2, reporting format). This file changes only stage 6 (mix/mux) and stage 7 (subtitles), plus config and CLI. If it conflicts with the earlier files for those parts, this file wins.

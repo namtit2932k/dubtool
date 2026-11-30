@@ -1176,12 +1176,34 @@ def run(
         provider.name, provider.model, chunk_size, concurrency,
     )
 
-    glossary = config.glossary
+    glossary = dict(config.glossary or {})
     brief = resolve_brief(job_dir=job.dir)
     if brief:
         log.info("s3: using video brief (%d chars)", len(brief))
     else:
         log.info("s3: no video brief provided (none of --brief/--brief-file/<video>.brief.txt)")
+
+    # Pass 0: single lightweight AI call on a start/middle/end sample to infer
+    # genre, speaker pronouns, and consistent proper-noun glossary before
+    # parallel chunk translation. User brief/glossary always take precedence.
+    auto_brief_enabled = bool((config.translate or {}).get("auto_brief", True))
+    has_untranslated = force or any(
+        not e.get("reviewed") and not (e.get("vi") or "").strip() for e in entries
+    )
+    if auto_brief_enabled and has_untranslated:
+        from dubtool.llm.auto_brief import merge_brief_and_glossary, run_auto_brief
+
+        auto_ctx = run_auto_brief(
+            job.dir,
+            entries,
+            holder["client"],
+            source_lang=_resolved_source_lang_name(job, config),
+            user_brief=brief,
+            force=force,
+            cancel=cancel,
+        )
+        if auto_ctx:
+            brief, glossary = merge_brief_and_glossary(brief, glossary, auto_ctx)
 
     unit_mode = str((config.translate or {}).get("unit_mode", "sentence")).lower()
     tolerance = float((config.translate or {}).get("budget_overshoot", 1.15))

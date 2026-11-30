@@ -56,16 +56,16 @@ Everything goes through the spec (`packaging/dubtool.spec`):
   (plus its OFL license) are placed into `_internal/vendor/` inside the
   bundle (`ffprobe.exe` is intentionally omitted because probing runs
   in-process via PyAV); `dubtool.app.paths.bundle_root()` resolves them at runtime.
-- `packaging/modes.yaml` (shipped mode/model list) into `_internal/packaging/`.
+- `packaging/models.yaml` (shipped translation model catalog) into `_internal/packaging/`.
 - `faster_whisper`, `ctranslate2`, `onnxruntime`, `av` binaries and data
   (Silero VAD assets, model tokenizers), `vieneu` / `vieneu_utils` / `sea_g2p` /
   `soundfile` (`libsndfile`) for offline VieNeu-TTS v3 ONNX, `certifi` CA bundle,
   `keyring` backends (`keyring.backends.Windows` explicitly), `psutil`
-  (the `--profile` CPU sampler, AGENT_UPDATE_6.md 4.1), and PySide6
+  (the `--profile` CPU sampler), and PySide6
   plugins via PyInstaller's hooks.
 
 > The Gemini free-tier daily quota is **per project and per model** (see
-> `README.md` → Setup), so several keys from one Google project share a
+> `README.md` → Quick Start), so several keys from one Google project share a
 > single quota; only keys from different projects add capacity. Check
 > Google's terms before creating extra projects or accounts.
 
@@ -90,7 +90,7 @@ Everything goes through the spec (`packaging/dubtool.spec`):
 
 | Warning | Classification | Why safe / how verified |
 | --- | --- | --- |
-| `openai.lib.streaming.agents` (`ToolDispatcher` circular import) | Optional SDK submodule | DubTool uses only `openai.OpenAI` Chat Completions (OpenAI + Groq); verified offline by `--selftest` (`openai_client` & `groq_auto_rotate`). |
+| `openai.lib.streaming.agents` (`ToolDispatcher` circular import) | Optional SDK submodule | DubTool uses only `openai.OpenAI` Responses / Chat Completions (OpenAI + Groq); verified offline by `--selftest` (`openai_client` & `groq_auto_rotate`). |
 | `anthropic._vendor.httpx_aiohttp` (`No module named 'aiohttp'`) | Optional async transport | DubTool uses synchronous `anthropic.Anthropic` over `httpx`; verified offline by `--selftest` (`anthropic_client`). |
 | `pycparser.lextab` / `pycparser.yacctab` | Build-time / generated parser tables | Optional pre-generated tables for `pycparser` (`cffi` dependency); `soundfile` + `cryptography` load cleanly in `--selftest` (`vieneu_tts`, `imports`). |
 | `tzdata` | Optional IANA timezone DB | Not required by DubTool on Windows (timestamps use UTC/local OS clock). |
@@ -119,7 +119,7 @@ encoder `libx264`, and bundled Vietnamese font rendering).
 first run; choose "More info → Run anyway" if you built it yourself. Do not
 disable security software.
 
-## Packaged-exe checks (AGENT_UPDATE_5.md section 8)
+## Packaged-exe checks
 
 Run from a different folder, with a sanitized environment (PATH limited to
 the Windows system folders, temporary `APPDATA`/`LOCALAPPDATA`):
@@ -128,13 +128,14 @@ the Windows system folders, temporary `APPDATA`/`LOCALAPPDATA`):
 DubTool.exe --version
 DubTool.exe --selftest --json out.json
 DubTool.exe --layout-check
+DubTool.exe --gui-smoke
 DubTool.exe --screenshots shots
-DubTool.exe --headless-run sample\input\test1.mp4 out --mode fast
-DubTool.exe --headless-run sample\input\test1.mp4 out --mode accurate
+DubTool.exe --headless-run sample\input\test1.mp4 out --model auto-rotate
 ```
 
-`--layout-check` and `--selftest` need no key; `--headless-run` uses the
-keyring or the `GEMINI_API_KEY` environment variable.
+`--version`, `--selftest`, `--layout-check`, and `--gui-smoke` need no API key;
+`--headless-run` uses Windows Credential Manager or provider environment variables
+(`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`).
 
 ## Release guard limits (`pre-push` vs GitHub API)
 

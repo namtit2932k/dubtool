@@ -339,7 +339,7 @@ def test_settings_dialog_resizable_has_preview_and_jobs_placeholder(qtbot, monke
     qtbot.wait(20)
     assert dlg.width() <= 560
     from dubtool.app import layout_check
-    for tab_idx in (1, 2):
+    for tab_idx in (1, 2, 3):
         dlg.tabs.setCurrentIndex(tab_idx)
         qtbot.wait(20)
         overflow = [v for v in layout_check.violations(dlg) if "scroll-content-overflow-x" in v]

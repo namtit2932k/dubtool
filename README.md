@@ -206,7 +206,7 @@ python -m dubtool.app.main --layout-check     # UI geometry & overflow invariant
 python -m dubtool.app.main --gui-smoke        # isolated real-widget end-to-end smoke test
 ```
 
-Documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/RELEASES.md`](docs/RELEASES.md) · [`README_BUILD.md`](README_BUILD.md) · [`REPORT_UPDATE_19.md`](docs/reports/REPORT_UPDATE_19.md)
+Documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/RELEASES.md`](docs/RELEASES.md) · [`README_BUILD.md`](README_BUILD.md) · [`REPORT_UPDATE_24.md`](docs/reports/REPORT_UPDATE_24.md)
 
 ---
 

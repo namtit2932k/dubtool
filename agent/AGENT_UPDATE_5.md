@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_5.md — GUI feedback: model dropdowns, multiple API keys with automatic fallback, remove the key hint, fix the overlapping progress section — then package the .exe
 
 Fifth update. All earlier files (`AGENT.md`, `AGENT_UPDATE.md` … `AGENT_UPDATE_4.md`) still apply: ground rules, data contracts, resumability, secret safety, the review zip rule (`AGENT_UPDATE.md` 7.2), the reporting format. This file overrides them only where it says so.

@@ -1,7 +1,10 @@
+> [!NOTE]
+> **[ARCHIVED / IMPLEMENTED IN `v1.0.17`]** Đề xuất này đã được triển khai đầy đủ từ **Update 17 (`v1.0.17`)** (`edge-tts` đã bị gỡ bỏ hoàn toàn, thay bằng VieNeu-TTS v3 ONNX offline). Giữ lại tệp này để lưu trữ số liệu benchmark Phase 0. Xem kiến trúc hiện hành tại [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+
 # Đề xuất kỹ thuật: Chuyển đổi hoàn toàn Stage 4 TTS sang VieNeu-TTS v3
 
 - **Dự án:** DubTool (`Project_K`)
-- **Trạng thái:** Hoàn tất **Phase 0 (Spike & Benchmark)** — chờ review để chốt scope trước khi triển khai Phase 1–6
+- **Trạng thái:** **Đã triển khai chính thức từ `v1.0.17`** (tài liệu lưu trữ lịch sử Phase 0 Spike & Benchmark)
 - **Ngày lập:** 2026-11-20
 - **Phạm vi dự kiến:** Thay thế hoàn toàn `edge-tts` bằng **VieNeu-TTS v3** (chạy cục bộ bằng ONNX Runtime, không cần PyTorch, không cần `espeak-ng`)
 

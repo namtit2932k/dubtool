@@ -351,12 +351,24 @@ def run_dub(
             "llm": {pid: {"model": selected_model}},
             "tts_voice": options.voice,
             "mix": {"original_gain_db": float(options.original_gain_db)},
-            "subtitles": {"burn": options.burn_subtitles},
-            "translate": {"concurrency": int(
-                options.translate_concurrency
-                if options.translate_concurrency is not None
-                else default_conc
-            )},
+            "subtitles": {
+                "burn": options.burn_subtitles,
+                "size_pct": int(user_settings.get("sub_size_pct", 100) or 100),
+                "vertical_pos_pct": int(user_settings.get("sub_vertical_pos_pct", 5) if user_settings.get("sub_vertical_pos_pct") is not None else 5),
+                "text_color": str(user_settings.get("sub_text_color", "#FFFFFF") or "#FFFFFF"),
+                "bg_color": str(user_settings.get("sub_bg_color", "#000000") or "#000000"),
+                "bg_opacity": int(user_settings.get("sub_bg_opacity", 78) if user_settings.get("sub_bg_opacity") is not None else 78),
+                "bg_box": int(user_settings.get("sub_bg_opacity", 78) if user_settings.get("sub_bg_opacity") is not None else 78) > 0,
+                "outline_color": str(user_settings.get("sub_outline_color", "#000000") or "#000000"),
+            },
+            "translate": {
+                "concurrency": int(
+                    options.translate_concurrency
+                    if options.translate_concurrency is not None
+                    else default_conc
+                ),
+                "auto_brief": bool(user_settings.get("auto_brief", True)),
+            },
         }
         # AGU8 6.3: the Settings → General fidelity preset rides inside
         # cfg.translate (so it is hashed into the stage 3/5 inputs too).

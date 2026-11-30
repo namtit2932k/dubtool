@@ -42,8 +42,9 @@ LARGEST_LIMIT = 30
 # 7.4) documents every folder and file; anything NOT in this list is
 # flagged by the report as undocumented. Prefixes end with '*'.
 DOCUMENTED_ENTRIES: tuple[str, ...] = (
-    "src", "tests", "scripts", "packaging", "docs", "agent", "AGENTS.md", ".git",
-    ".venv", ".venv-build", ".pytest_cache", ".freebuff", ".vscode",
+    "src", "tests", "scripts", "packaging", "docs", "agent", "site", ".github",
+    "AGENTS.md", "GEMINI.md", "LICENSE", "DOD_REPORT.md", "RELEASE_EVIDENCE.txt",
+    ".git", ".venv", ".venv-build", ".pytest_cache", ".freebuff", ".vscode",
     "sample", "models", "review", "jobs", "screenshots", "vendor",
     "build", "dist", "inventory*", "tmp", "hf-cache", "eval",
     ".gitignore", ".env", ".env.example", "config.yaml",

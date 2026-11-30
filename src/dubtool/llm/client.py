@@ -982,6 +982,30 @@ class LLMClient:
         ) from last_error
 
     # ------------------------------------------------------------------ API
+    def analyze_context(
+        self, system: str, user_prompt: str, validator: Callable[[str], Any]
+    ) -> Any:
+        """Single-shot Pass 0 helper (auto-brief & glossary extraction).
+
+        Makes at most one validation attempt so malformed replies fall back
+        gracefully without burning extra API calls, while still honoring
+        cancellation, token accounting, and per-run budget tracking.
+        """
+        self._check_cancel()
+        prev_label = self.request_label
+        prev_units = self.request_units
+        prev_chars = self.request_chars
+        self.request_label = "pass0 auto-brief"
+        self.request_units = 1
+        self.request_chars = len(user_prompt)
+        try:
+            text = self._call(system, user_prompt, schema=None)
+            return validator(text)
+        finally:
+            self.request_label = prev_label
+            self.request_units = prev_units
+            self.request_chars = prev_chars
+
     def _repair_untranslated_cjk(
         self,
         parsed_items: list[dict],

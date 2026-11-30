@@ -80,6 +80,7 @@ mix:
 translate:
   unit_mode: sentence    # sentence | segment (segment = previous behavior)
   budget_overshoot: 1.15 # enforcement pass triggers only above max_chars * this
+  auto_brief: true       # Pass 0: 1-call context/character/glossary extraction before translation
   # AGENT_UPDATE_8 task 5.3: fidelity preset (the default is the Update 7 behavior).
   priority: balanced     # balanced | faithful | timing
   concurrency: 1         # parallel translation chunk calls (235AGU4 A3)
@@ -145,8 +146,14 @@ subtitles:
   burn: true             # false = copy the video stream unchanged
   font: Arial            # Windows font with Vietnamese diacritics
   size_ratio: 24         # FontSize px = video_height / size_ratio (capped by width/20 on portrait)
-  margin_ratio: 18       # MarginV px = video_height / margin_ratio
+  size_pct: 100          # user scale percentage (50..200)
+  margin_ratio: 18       # legacy fallback when vertical_pos_pct is omitted
+  vertical_pos_pct: 5    # distance from bottom edge in % of video height (0..40)
   # max_line_chars omitted -> auto: 42 for landscape, 28 for portrait (height > width)
   bg_box: true           # translucent dark backing box so subtitles stay readable over source hardsubs
+  text_color: "#FFFFFF"
+  bg_color: "#000000"
+  bg_opacity: 78         # 0 = transparent (outline only), 78 = translucent dark box, 100 = solid
+  outline_color: "#000000"
   crf: 21                # burn encode quality (balanced size/clarity; 18 bloats low-bitrate web videos 3x)
   preset: medium

@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_15.md — Make the release process mechanical (no tag, push, or release without gates), close the Update 13 and 14 leftovers, validate the new voice settings on the live service, and generate every evidence table by script
 
 Fifteenth update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_14.md` (Update 14 has no specification file) still apply: ground rules, data contracts, resumability, secret safety, the review zip rule (`AGENT_UPDATE.md` §7.2), the GitHub publishing procedure (`AGENT_UPDATE_6.md` §8), the **Definition of done** (`AGENT_UPDATE_7.md` §1 rule 5), and `AGENT_UPDATE_13.md` §1 and §7. The version rule is `1.0.<update number>`: this update is **1.0.15** (`packaging/update_number.txt` = 15).

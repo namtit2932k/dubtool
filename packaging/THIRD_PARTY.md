@@ -53,7 +53,7 @@ The one-dir bundle embeds these libraries; each keeps its own license:
 | sea-g2p | Apache-2.0 | `licenses/Apache-2.0.txt` | Vietnamese grapheme-to-phoneme frontend for VieNeu-TTS |
 | soundfile (+ `libsndfile`) | BSD-3 / LGPL-2.1+ | `licenses/BSD-3-PyAV.txt`, `licenses/LGPL-3.0.txt` | PCM WAV I/O for local TTS synthesis |
 | google-genai | Apache-2.0 | `licenses/Apache-2.0.txt` | Gemini SDK |
-| openai | Apache-2.0 | `licenses/Apache-2.0.txt` | OpenAI Responses API SDK |
+| openai | Apache-2.0 | `licenses/Apache-2.0.txt` | OpenAI Responses/Chat Completions SDK (also used for Groq Cloud) |
 | anthropic | MIT | `licenses/MIT-faster-whisper.txt` | Anthropic Claude SDK |
 | keyring | MIT | `licenses/MIT-faster-whisper.txt` | Windows Credential Manager backend |
 | python-docx (+ lxml) | MIT / BSD-3 | `licenses/MIT-faster-whisper.txt` | Readable translation `.docx` export |

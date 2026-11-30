@@ -1,3 +1,9 @@
+> [!WARNING]
+> **[ARCHIVED / HISTORICAL SPEC — DO NOT USE AS CURRENT SPECIFICATION]**
+> Tệp này là đặc tả nhiệm vụ lịch sử của một bản cập nhật cũ, được giữ lại chỉ để đối chiếu lịch sử thiết kế và báo cáo (docs/reports/). Nhiều chi tiết đã bị thay thế ở các phiên bản sau (ví dụ: edge-tts đã bị thay hoàn toàn bởi VieNeu-TTS v3 ONNX từ 1.0.17; modes.yaml đổi thành models.yaml; mặc định dịch là uto-rotate).
+>
+> **Nguồn chuẩn hiện hành:** [GEMINI.md](../GEMINI.md) · [AGENTS.md](../AGENTS.md) · [gent/PROJECT_STATE.md](PROJECT_STATE.md) · [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+
 # AGENT_UPDATE_7.md — Fix the dead API-key buttons, the false "video longer than 30 minutes" warning, and the Gemini timeout failure; add the customer-readable translation file; always rebuild the exe and refresh the screenshots
 
 Seventh update. `AGENT.md` and `AGENT_UPDATE.md` … `AGENT_UPDATE_6.md` still apply (ground rules, data contracts, resumability, secret safety, the review zip rule in `AGENT_UPDATE.md` 7.2, the reporting format, and the GitHub publishing procedure in `AGENT_UPDATE_6.md` section 8). This file overrides them only where it says so.

@@ -239,6 +239,13 @@ class OptionsWidget(QGroupBox):
         s = settings.load()
         self.burn_check = QCheckBox(i18n.tr("options.burn"))
         self.burn_check.setChecked(s["burn_subtitles"])
+        self.subtitle_style_btn = QPushButton(i18n.tr("options.subtitle_style_btn"))
+        self.subtitle_style_btn.setObjectName("subtitle_style_btn")
+        self.subtitle_style_btn.setEnabled(bool(s["burn_subtitles"]))
+        self.burn_check.toggled.connect(self.subtitle_style_btn.setEnabled)
+        self.toggled.connect(
+            lambda expanded: self.subtitle_style_btn.setEnabled(expanded and self.burn_check.isChecked())
+        )
         self.srt_check = QCheckBox(i18n.tr("options.srt"))
         self.srt_check.setChecked(s["save_srt"])
         # AGU10 5.2: the old 'Giữ các tệp trung gian' checkbox became a
@@ -294,18 +301,20 @@ class OptionsWidget(QGroupBox):
         )
         grid.setColumnStretch(1, 1)
         self.setMinimumWidth(0)
+        self.subtitle_style_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         grid.addWidget(self.burn_check, 0, 0, 1, 3)
-        grid.addWidget(self.srt_check, 1, 0, 1, 3)
-        grid.addWidget(QLabel(i18n.tr("options.keep_label")), 2, 0)
-        grid.addWidget(self.keep_combo, 2, 1, 1, 2)
-        grid.addWidget(self.readable_check, 3, 0)
-        grid.addWidget(self.readable_format_combo, 3, 1, 1, 2)
-        grid.addWidget(QLabel(i18n.tr("options.gain")), 4, 0)
-        grid.addWidget(self.gain_slider, 4, 1)
-        grid.addWidget(self.gain_value, 4, 2)
-        grid.addWidget(QLabel(i18n.tr("options.voice")), 5, 0)
-        grid.addWidget(self.voice_combo, 5, 1, 1, 2)
-        grid.addWidget(self.preview_voice_btn, 6, 1, 1, 2)
+        grid.addWidget(self.subtitle_style_btn, 1, 0, 1, 3)
+        grid.addWidget(self.srt_check, 2, 0, 1, 3)
+        grid.addWidget(QLabel(i18n.tr("options.keep_label")), 3, 0)
+        grid.addWidget(self.keep_combo, 3, 1, 1, 2)
+        grid.addWidget(self.readable_check, 4, 0)
+        grid.addWidget(self.readable_format_combo, 4, 1, 1, 2)
+        grid.addWidget(QLabel(i18n.tr("options.gain")), 5, 0)
+        grid.addWidget(self.gain_slider, 5, 1)
+        grid.addWidget(self.gain_value, 5, 2)
+        grid.addWidget(QLabel(i18n.tr("options.voice")), 6, 0)
+        grid.addWidget(self.voice_combo, 6, 1, 1, 2)
+        grid.addWidget(self.preview_voice_btn, 7, 1, 1, 2)
 
     def reload_voices(self, loaded_settings: dict | None = None) -> None:
         from dubtool.tts.vieneu import list_preset_voices, normalize_mode, resolve_voice
@@ -857,6 +866,9 @@ class MainWindow(QMainWindow):
 
         # 4. Options (AGU4 7.4)
         self.options = OptionsWidget()
+        self.options.subtitle_style_btn.clicked.connect(
+            lambda: self.open_settings(initial_tab="subtitles")
+        )
         self.left_layout.addWidget(self.options)
 
         # 5. Language row (single source-language dropdown; starts at Auto every run)
@@ -1549,7 +1561,9 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     # ------------------------------------------------------------ menu
-    def open_settings(self, provider: str | None = None) -> None:
+    def open_settings(
+        self, provider: str | None = None, initial_tab: str | None = None
+    ) -> None:
         # Update 9 task 2.2: during a run the dialog opens read-only with a
         # banner, and re-enables itself if the run ends while it is open.
         # `provider` (when given) opens Settings at that provider's keys.
@@ -1558,6 +1572,7 @@ class MainWindow(QMainWindow):
             read_only=self._busy,
             busy_provider=None if not self._busy else self.is_busy,
             initial_provider=provider,
+            initial_tab=initial_tab,
         )
         dialog.exec()
         if hasattr(self, "options") and hasattr(self.options, "reload_voices"):

@@ -92,6 +92,7 @@ from dubtool.llm.prompts import DEFAULT_PRONOUNS
 TRANSLATE_DEFAULTS: dict = {
     "unit_mode": "sentence",  # sentence | segment (segment = old behavior)
     "budget_overshoot": 1.15, # enforcement pass triggers above max_chars * this
+    "auto_brief": True,       # Pass 0: 1-call context/character/glossary extraction
     "concurrency": 1,         # parallel translation chunk calls (ACU4 A3)
     "pronouns": dict(DEFAULT_PRONOUNS),  # muted per video, kept consistent (AGU4 A2)
     "priority": "balanced",   # AGU8 6.3: balanced | faithful | timing
@@ -116,8 +117,14 @@ SUBTITLES_DEFAULTS: dict = {
     "burn": True,
     "font": "Arial",  # Windows system font with Vietnamese coverage
     "size_ratio": 24,   # FontSize ~= video_height / size_ratio (capped on portrait)
-    "margin_ratio": 18, # MarginV ~= video_height / margin_ratio
+    "size_pct": 100,    # percentage multiplier (50..200)
+    "margin_ratio": 18, # MarginV fallback when vertical_pos_pct is absent
+    "vertical_pos_pct": 5,  # distance from bottom edge in % of frame height
     "bg_box": True,     # translucent dark backing box for readability over source hardsubs
+    "text_color": "#FFFFFF",
+    "bg_color": "#000000",
+    "bg_opacity": 78,   # 0 = transparent (outline mode), 1..100 = backing box opacity
+    "outline_color": "#000000",
     "crf": 21,
     "preset": "medium",
 }
