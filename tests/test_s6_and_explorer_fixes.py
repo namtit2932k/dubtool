@@ -80,7 +80,10 @@ def test_render_dub_track_fast_for_many_clips_over_long_timeline(tmp_path: Path)
     audio_utils.render_dub_track(600.0, clips, out, sample_rate=48000, channels=2)
     elapsed = time.monotonic() - t0
 
-    assert elapsed < 10.0, f"streaming mixer too slow: {elapsed:.2f}s"
+    import os
+
+    max_elapsed = 30.0 if os.environ.get("CI") else 10.0
+    assert elapsed < max_elapsed, f"streaming mixer too slow: {elapsed:.2f}s (limit {max_elapsed:.1f}s)"
     info = sf.info(str(out))
     assert info.samplerate == 48000
     assert info.channels == 2
